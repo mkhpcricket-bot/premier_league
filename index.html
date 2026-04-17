@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>MKHP Season 2 Registration</title>
 
 <style>
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
@@ -13,10 +21,11 @@ body {
 }
 
 .container {
-    width: 400px;
-    margin: 60px auto;
+    width: 90%;
+    max-width: 400px;
+    margin: 50px auto;
     background: rgba(0,0,0,0.8);
-    padding: 30px;
+    padding: 25px 20px;
     border-radius: 15px;
     box-shadow: 0 0 25px rgba(0,255,255,0.4);
 }
@@ -24,12 +33,17 @@ body {
 h1 {
     text-align: center;
     color: #00e6e6;
+    font-size: 22px;
 }
 
 label {
     display: block;
     margin-top: 15px;
     font-weight: bold;
+}
+
+form {
+    width: 100%;
 }
 
 input {
@@ -39,6 +53,7 @@ input {
     border-radius: 8px;
     border: none;
     outline: none;
+    font-size: 14px;
 }
 
 input:focus {
@@ -54,19 +69,20 @@ button {
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
+    font-size: 15px;
 }
 
 button:hover {
     background: #00cccc;
 }
 
-/* Popup CSS */
 .popup {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    padding: 15px;
     background: rgba(0,0,0,0.7);
     display: none;
     justify-content: center;
@@ -74,8 +90,10 @@ button:hover {
 }
 
 .popup-box {
+    width: 100%;
+    max-width: 320px;
     background: #1c1c1c;
-    padding: 25px;
+    padding: 20px;
     border-radius: 10px;
     text-align: center;
     box-shadow: 0 0 15px cyan;
@@ -83,12 +101,14 @@ button:hover {
 
 .popup-box h2 {
     color: #00e6e6;
+    font-size: 18px;
 }
 
 .popup-box button {
-    width: 120px;
+    width: 100px;
     margin: 10px;
 }
+
 </style>
 
 </head>
@@ -116,7 +136,6 @@ button:hover {
     </form>
 </div>
 
-<!-- Custom Popup -->
 <div class="popup" id="popup">
     <div class="popup-box">
         <h2>🏏 MKHP PREMIER LEAGUE SEASON 2</h2>
@@ -128,17 +147,14 @@ button:hover {
 
 <script>
 
-// ✅ Only letters for name
 document.getElementById("name").addEventListener("input", function() {
     this.value = this.value.replace(/[^a-zA-Z ]/g, '');
 });
 
-// Only digits for mobile
 document.getElementById("mobile").addEventListener("input", function() {
     this.value = this.value.replace(/[^0-9]/g, '');
 });
 
-// Only digits + max 2 digits for age
 document.getElementById("age").addEventListener("input", function() {
     this.value = this.value.replace(/[^0-9]/g, '').slice(0,2);
 });
