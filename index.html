@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MKHP Season 2 Registration</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+.container {
+    width: 400px;
+    margin: 60px auto;
+    background: rgba(0,0,0,0.8);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,255,255,0.4);
+}
+
+h1 {
+    text-align: center;
+    color: #00e6e6;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+input:focus {
+    box-shadow: 0 0 8px #00e6e6;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #00e6e6;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00cccc;
+}
+
+/* Popup CSS */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: #1c1c1c;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 15px cyan;
+}
+
+.popup-box h2 {
+    color: #00e6e6;
+}
+
+.popup-box button {
+    width: 120px;
+    margin: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🏏 MKHP Season 2 Registration</h1>
+
+    <form id="regForm">
+        
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Mobile Number</label>
+        <input type="text" id="mobile" maxlength="10" required>
+
+        <label>Age</label>
+        <input type="text" id="age" maxlength="2" required>
+
+        <label>Birthdate</label>
+        <input type="date" id="dob" min="1970-01-01" required>
+
+        <button type="submit">Submit Registration</button>
+
+    </form>
+</div>
+
+<!-- Custom Popup -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>🏏 MKHP PREMIER LEAGUE SEASON 2</h2>
+        <p>Are you ready to join our team?</p>
+        <button onclick="sendData()">Yes</button>
+        <button onclick="closePopup()">No</button>
+    </div>
+</div>
+
+<script>
+
+// ✅ Only letters for name
+document.getElementById("name").addEventListener("input", function() {
+    this.value = this.value.replace(/[^a-zA-Z ]/g, '');
+});
+
+// Only digits for mobile
+document.getElementById("mobile").addEventListener("input", function() {
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+
+// Only digits + max 2 digits for age
+document.getElementById("age").addEventListener("input", function() {
+    this.value = this.value.replace(/[^0-9]/g, '').slice(0,2);
+});
+
+let formData = {};
+
+document.getElementById("regForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let age = document.getElementById("age").value;
+    let dob = document.getElementById("dob").value;
+
+    if(mobile.length !== 10){
+        alert("Mobile must be 10 digits!");
+        return;
+    }
+
+    formData = {name, mobile, age, dob};
+
+    document.getElementById("popup").style.display = "flex";
+});
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+function sendData(){
+    let message = `🏏 MKHP Season 2 Registration\n\nName: ${formData.name}\nMobile: ${formData.mobile}\nAge: ${formData.age}\nDOB: ${formData.dob}`;
+
+    let url = `https://wa.me/916354353831?text=${encodeURIComponent(message)}`;
+
+    window.open(url, '_blank');
+
+    closePopup();
+}
+
+</script>
+
+</body>
+</html>
